@@ -1,4 +1,4 @@
-**How to proceed with our plsda algorithm, and function calls ?**
+### ### **How to proceed with our plsda algorithm, and function calls ?**
 
 The following use case as a tutorial expects to give main insights and some guidance. The code of functions can be fully deployed. 
 
@@ -172,8 +172,8 @@ print(spread)
 ```
 ![image](https://user-images.githubusercontent.com/114347666/203575862-31263a41-6155-4b5d-8e08-e3e1b1ef493d.png)
 
-Now, let's proceed to the fit. Function to be called : "plsda.fit" with selection of the number of components.
-To better define the number of relevant components, we should recommend to do also the plsda.cv funtion (cv=cross-validation) available in our repository.
+Now, let's proceed to the fit. Function to be called : "plsda.fit" with selection of the number of components or with cross-validation.
+To better define the number of relevant components, we should recommend to proceed in a next move with cross-validation. Cross-validation allows to calculate a PREDiction Sum of Squares (PRESS) :  a summary measure of the fit of a model to a sample of observations that were not themselves used to estimate the model. One can test whether the Press decreasment is greater than a threshold chosen by the user.
 ```{r}
 
  plsda.fit<-function(formula, data, ncomp = 2){
@@ -319,16 +319,17 @@ print.classi <- function(objetPLSDA){
 #Example:activation with ncomp=2
 
 fit1<-plsda.fit(classe~.,breast.train,ncomp=2)
-print(fit1)
 ```
-some examples to select only a given attribute:
+Some examples to display only a given attribute:
 ```{r}
-print(fit1$intercept)
-print(fit1$Xloadings)
-print(fit1$Yloadings)
+head(fit1$scores)
+head(fit1$Yscores)
+head(fit1$Xweights)
 ```
-
-Now, let’s proceed to the predict
+![image](https://user-images.githubusercontent.com/114347666/205343349-28d5615c-d9e4-460a-ad88-4bc290e0ec34.png)
+![image](https://user-images.githubusercontent.com/114347666/205343469-2c252be5-9438-4027-8634-f6c3d0e1797a.png)
+![image](https://user-images.githubusercontent.com/114347666/205343549-da3f0ffd-fea6-4e5e-b953-eb5bb76fb28b.png)
+Now, let’s proceed to the predict. Confusion matrix is displayed thanks to the native Summary function that we overloaded. 
 ```{r}
 plsda.predict <- function(objetPLSDA, newdata, type = "class"){
   if (class(objetPLSDA) != "PLSDA") {
@@ -366,5 +367,7 @@ plsda.predict <- function(objetPLSDA, newdata, type = "class"){
 #Function activation
 #pls <- plsda.fit(Species~., data = iris, ncomp = 2)
 #plsda.predict(pls, newdata = iris[,1:4], type = "class")
+summary.PLSDA(fit)
 ```
+![image](https://user-images.githubusercontent.com/114347666/205345629-568dae2a-7c7a-468d-bf00-aa8137124f68.png)
 

@@ -4,7 +4,7 @@ The following use case as a tutorial expects to give main insights and some guid
 
 Chosen data set : breast_cancer.This data set is adapted to proceed pls 1, meaning a single categorical variable "Y" to be explained and to be predicted, and with Y containing at least 2 modalities. 
 
-**fit ( ) can be proceeded : (1) eiher by selected the number of components (2, by default) (2) either by cross-validation.**
+**fit ( ) can be proceeded : (1) eiher by selecting the number of components (2, by default) (2) either by cross-validation.**
 
 Good-to-know : pls 2 (=2 Y or more) might also be available by adapting the parameters for Y (Target >1).
 

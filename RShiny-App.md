@@ -36,5 +36,5 @@ We strongly recommend to download **directly** the train sample obtained thanks 
 ![image](https://user-images.githubusercontent.com/114347666/205456397-dc6984b9-e72c-4419-be02-481b3a0dac89.png)
 
 
-**(7) Now, you shall view the graphs by clicking ont "Graphiques" : 
+**(7) Now, you shall view the graphs by clicking on "Graphiques" : 
 ![image](https://user-images.githubusercontent.com/114347666/205456302-64e30e97-47a0-4e91-8f6e-48cfe85dbada.png)

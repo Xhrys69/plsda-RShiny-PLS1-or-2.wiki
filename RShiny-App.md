@@ -5,7 +5,7 @@
 - choose X axis et Y axis 
 - visualise miscellaneous graphs : 
 
-     -a screeplot on which we can see the importance of each component (eigen values) ;
+     - a screeplot on which we can see the importance of each component (eigen values) ;
      - a screeplot on which we can see the importance of each explanatory variable (square root of their eigenvalues X their loadings (Xloadings)) ;
      - the map of the individuals
      - the map of variables
